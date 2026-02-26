@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: django_qualidade
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=django-insecure-prod-key-please-change-it
+      # Banco de dados Default (onde as Notificacoes serão salvas)
+      - DATABASE_URL=sqlite:////app/db.sqlite3
+
+      # Conexão Oracle Legada (Tsy)
+      - ORACLE_DB_HOST=10.0.0.1 # Colocar o IP real do servidor Oracle
+      - ORACLE_DB_PORT=1521
+      - ORACLE_DB_NAME=orcl
+      - ORACLE_DB_USER=system
+      - ORACLE_DB_PASSWORD=oracle
+    volumes:
+      - ./db.sqlite3:/app/db.sqlite3
+      - ./static:/app/static

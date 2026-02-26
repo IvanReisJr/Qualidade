@@ -1,0 +1,153 @@
+NOTIFICAÇÃO
+===========
+
+Notificação de Incidentes
+-------------------------
+
+Ql_Notificacao_Notificacao
+
+VERIFICA:
+		SELECT NVL(MAX(ID_NOTIFICACAO),0)+1 ID_PROXIMO FROM PERI_NOTIFICACAO
+	
+GRAVA:
+		INSERT INTO PERI_NOTIFICACAO
+			(ID_NOTIFICACAO,DT_INCIDENTE_EVENTO,
+			CD_SETOR_NOTIFICANTE,	DS_DESCRICAO_EVENTO,DS_CORRECAO_IMEDIATA, NR_ATENDIMENTO,
+			IE_MATERIAL_SANEANTE,IE_EQUIP_MEDICO,IE_MEDICAMENTO, DS_NOME_NOTIFICANTE,DS_EMAIL_NOTIFICANTE,
+			IE_SITUACAO, DT_INCLUSAO,
+			CD_SETOR_NOTIFICADO_1,CD_SETOR_NOTIFICADO_2,CD_SETOR_NOTIFICADO_3,
+			CD_ESTABELECIMENTO)
+        
+		INSERT INTO PERI_NOTIFICACAO_ITENS 
+			(ID_NOTIFICACAO_ITEM,ID_NOTIFICACAO, " + "  " + " ID_ITEM_DE_NOTIFICACAO,IE_RESPOSTA,DS_ESPECIFICAR)
+
+-------------------
+			Gestão da Qualidade
+-------------------
+
+Ql_Notificacao_Login
+
+LOGIN:
+		SELECT A.ID_LOGIN, A.DS_LOGIN, A.DS_NOME, A.DS_EMAIL DS_EMAIL, A.IE_NIVEL_PERMISSAO," +
+		A.CD_SETOR_ATENDIMENTO " +
+		FROM   PERI_QL_LISTMEDICO_LOGIN A " +
+		WHERE  A.IE_SITUACAO = 'A' " +
+		AND    UPPER(A.DS_LOGIN) = UPPER('" + this.tx_login.Text.Trim() + "') " +
+		AND    A.DS_SENHA = '" + this.tx_senha.Text.Trim() + "' ";			
+
+Ql_Notificacao_Incidente_Lista
+
+CARREGA GRID:		
+		FROM PERI_NOTIFICACAO A " +
+        WHERE A.IE_SITUACAO = 'A'" +
+        AND    CD_ESTABELECIMENTO = '" + CdEstabelecimento + "' " + 
+
+CLICA BOTAO EDITAR:
+
+Ql_Notificacao_GestaoQualidade
+
+CARREGADADOSEDICAO:
+		FROM   PERI_NOTIFICACAO A " +
+        WHERE  A.IE_SITUACAO = 'A' " +
+        AND A.ID_NOTIFICACAO = " + this.uid;  (TRAZ ID DO FORMULARIO)
+
+GRAVA:
+		UPDATE PERI_NOTIFICACAO
+		cd_gq_setor_1,cd_gq_setor_2,cd_gq_setor_3,cd_gq_setor_4
+		cd_setor_notificado_1,cd_setor_notificado_2,cd_setor_notificado_3,cd_setor_notificado_4
+		"WHERE ID_NOTIFICACAO   = " + this.uid; (TRAZ ID DO FORMULARIO)
+		
+----------------------------------------		
+Gestor do Setor ao Receber a Notificação
+----------------------------------------
+
+Ql_Notificacao_Incidente_Lista_Usu
+		cd_setor = ((Usuario)Session["Usuario"]).Cd_Setor_Atendimento;
+        CdEstabelecimento = Convert.ToString(Session["cd_estabelecimento"]);
+		
+CARREGA GRID:		
+		FROM PERI_NOTIFICACAO A
+		   , PERI_NOTIFICACAO_SETOR S
+		
+CLICA BOTAO EDITAR:		
+		PERI_NOTIFICACAO PN
+		AND A.ID_NOTIFICACAO = " + this.uid;  (TRAZ ID DO FORMULARIO)
+		
+			DEPENDENDO DA RESPOSTA DA QUALIDADE:
+			Ql_Notificacao_Ishikawa
+			Ql_Notificacao_Londres
+			Ql_Notificacao_Londres_Obito
+			Ql_Notificacao_Reabordagens
+			?id= ID_NOTIFICACAO
+			
+Ql_Notificacao_Ishikawa: 	(*** PRONTO ***)
+Ql_Notificacao_Rel_Ishikawa	(*** PRONTO ***)
+Ql_Notificacao_Londres		(*** PRONTO ***)
+Ql_Notificacao_Rel_Londres	(*** PRONTO ***)
+Ql_Notificacao_Reabordagens	(*** PRONTO ***)
+Ql_Notificacao_Rel_Reabordagens	(*** PRONTO ***)
+
+
+			
+
+
+			
+
+
+
+
+================================================================== ISERTE DO SETOR DE QUALIDADE
+CommandArgument='<%# Eval("ID_NOTIFICACAO","{0}") %>' 			
+			
+			
+			
+236301 	- 	Kesia Melo	 	(11)
+370507	-	Fernanda Barros (12)
+686093	-	Cristiane Alves	(11)
+09007054 -	Ritta Braz		(12)
+
+	
+Insert into PERI_NOTIFICACAO_GESTORES  values(124,12,38,'Fernanda Barros','fernanda.barros@perinatal.com.br','A')  ;
+Insert into PERI_NOTIFICACAO_GESTORES  values(123,12,38,'Ritta Braz','rittabraz@perinatal.com.br','A')  ;
+Insert into PERI_NOTIFICACAO_GESTORES  values(49,11,38,'Cristiane Alves','qualidadelaranjeiras@perinatal.com.br','A')  ;
+---INSERIR NO BANCO (ok)
+Insert into PERI_NOTIFICACAO_GESTORES  values(149,11,38,'Kesia Melo','kesia.melo@perinatal.com.br','A')  ;
+
+
+(OK TODOS)
+Insert into PERI_NOTIFICACAO_USU_SETOR  values(52,'236301',38,11,'A');
+Insert into PERI_NOTIFICACAO_USU_SETOR  values(52,'370507',38,12,'A');
+Insert into PERI_NOTIFICACAO_USU_SETOR  values(52,'686093',38,11,'A');
+Insert into PERI_NOTIFICACAO_USU_SETOR  values(52,'09007054',38,12,'A');
+
+
+
+
+
+INSERT INTO PERI_QL_LISTMEDICO_LOGIN (ID_LOGIN,DS_LOGIN,DS_SENHA,DS_NOME,DS_EMAIL,IE_NIVEL_PERMISSAO,IE_SITUACAO,DT_INCLUSAO,ID_USU_INCLUSAO,CD_SETOR_ATENDIMENTO)
+VALUES(58,'686093','123','Cristiane Alves','qualidadelaranjeiras@perinatal.com.br','2','A',SYSDATE,1,38);
+
+INSERT INTO PERI_QL_LISTMEDICO_LOGIN (ID_LOGIN,DS_LOGIN,DS_SENHA,DS_NOME,DS_EMAIL,IE_NIVEL_PERMISSAO,IE_SITUACAO,DT_INCLUSAO,ID_USU_INCLUSAO,CD_SETOR_ATENDIMENTO)
+VALUES(136,'09007054','123','Ritta Braz','rittabraz@perinatal.com.br','2','A',SYSDATE,1,38);
+
+---INSERIR NO BANCO
+INSERT INTO PERI_QL_LISTMEDICO_LOGIN (ID_LOGIN,DS_LOGIN,DS_SENHA,DS_NOME,DS_EMAIL,IE_NIVEL_PERMISSAO,IE_SITUACAO,DT_INCLUSAO,ID_USU_INCLUSAO,CD_SETOR_ATENDIMENTO)
+VALUES(136,'370507','123','Fernanda Barros','fernanda.barros@perinatal.com.br','2','A',SYSDATE,1,38);
+
+(OK)
+INSERT INTO PERI_QL_LISTMEDICO_LOGIN (ID_LOGIN,DS_LOGIN,DS_SENHA,DS_NOME,DS_EMAIL,IE_NIVEL_PERMISSAO,IE_SITUACAO,DT_INCLUSAO,ID_USU_INCLUSAO,CD_SETOR_ATENDIMENTO)
+VALUES(136,'236301','123','Kesia Melo','kesia.melo@perinatal.com.br','2','A',SYSDATE,1,38);
+
+			
+		
+		
+		
+		
+		
+		
+
+
+			
+			
+			
+			
